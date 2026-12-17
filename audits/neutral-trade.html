@@ -1,0 +1,230 @@
+<!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>@media print{.adbar{display:none!important}} @page{margin:0}</style></head><body><link rel="icon" href="../img/favicon.png"><div class="adbar" style="background:#0B0B0C;color:#F4F2EE;font:600 14px Inter,system-ui,sans-serif;padding:12px 20px;margin:0 -16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="../" style="color:#F4F2EE;text-decoration:none">← All afterdrop audits</a><a href="https://x.com/messages/compose?recipient_id=2125457539147927552" style="color:#FF7A45;text-decoration:none">Want one for your project? DM @afterdrophq</a></div>
+<title>Neutral Trade Growth Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 920px reading column (an audit is read, not scanned) — header, disclaimer, snapshot tiles, deposit chart, three fixes, quick wins, pilot, sources. */
+:root{
+  --bg:#0B0B0C; --surface:#141415; --surface-2:#1B1B1D; --line:#262628; --fg:#F4F2EE; --muted:#A6A6A0; --faint:#6E6E69;
+  --accent:#FF5A1F; --accent-text:#FF7A45; --on-accent:#0B0B0C; --accent-wash:rgba(255,90,31,.10); --grid:#222224;
+  --display:'Inter Tight','Inter',Arial,sans-serif; --body:'Inter',Arial,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F4F2EE; --surface:#FFFFFF; --surface-2:#ECE9E3; --line:#DCD8D0; --fg:#0B0B0C; --muted:#55554F; --faint:#7A7A74;
+  --accent:#FF5A1F; --accent-text:#B8400F; --on-accent:#0B0B0C; --accent-wash:rgba(255,90,31,.10); --grid:#E6E2DA; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F4F2EE; --surface:#FFFFFF; --surface-2:#ECE9E3; --line:#DCD8D0; --fg:#0B0B0C; --muted:#55554F; --faint:#7A7A74;
+  --accent:#FF5A1F; --accent-text:#B8400F; --on-accent:#0B0B0C; --accent-wash:rgba(255,90,31,.10); --grid:#E6E2DA; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:920px;margin:0 auto;padding-block:36px 64px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-.04em}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.03em}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.04em}
+.brand path{stroke:var(--fg)}
+.hero{display:flex;flex-direction:column;gap:18px}
+.hero h1 span{color:var(--faint)}
+.hero .lead{font-size:19px;color:var(--muted);max-width:680px}
+.note{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:10px;padding:18px 20px;position:relative;overflow:hidden}
+.note::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+.note b{font-family:var(--display);font-weight:600;font-size:16px;display:block;margin-bottom:2px}
+.note p{font-size:14.5px;color:var(--muted)}
+.section{display:flex;flex-direction:column;gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile b{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile.hl b{color:var(--accent-text)}
+.tile span{font-size:13px;color:var(--muted)}
+.facts{width:100%;border-collapse:collapse;font-size:14.5px}
+.facts th,.facts td{text-align:left;padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
+.facts th{width:200px;font-weight:500;color:var(--muted);padding-right:16px}
+a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 18px 12px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 4px 8px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{font-size:12.5px;color:var(--faint);padding:6px 4px 0}
+.fix{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
+.fix .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent-text)}
+.fix > p{color:var(--muted);font-size:16.5px}
+.pfm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pfm div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;min-width:0}
+.pfm div span{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.pfm div.f{border-color:var(--accent)}
+.pfm div.f span{color:var(--accent-text)}
+.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ev li{display:flex;gap:12px}
+.ev li b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--accent-text);min-width:76px;padding-top:2px}
+ol.wins{margin:0;padding:0;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:12px}
+ol.wins li{counter-increment:w;display:flex;gap:16px;font-size:15.5px}
+ol.wins li::before{content:counter(w);font-family:var(--mono);font-size:13px;color:var(--on-accent);background:var(--accent);border-radius:4px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.pilot{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.pilot .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pilot .price b{font-family:var(--display);font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.pilot ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.pilot ul li::marker{color:var(--accent)}
+.sources{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+.foot code{font-family:var(--mono);color:var(--fg);user-select:all}
+@media (max-width:640px){.pfm{grid-template-columns:1fr}.facts th{width:120px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L15 9 L23 23 L42 23" fill="none" stroke-width="4.5" stroke-linecap="square"></path><circle cx="42" cy="23" r="4.5" fill="#FF5A1F"></circle></svg>
+      afterdrop
+    </div>
+    <span class="label">Growth audit · Neutral Trade · Nov 24, 2026</span>
+  </header>
+
+  <section class="hero">
+    <h1>Neutral's strategies work.<br><span>Keeping deposits is the gap.</span></h1>
+    <p class="lead">More than $210M has gone through Neutral's vaults, and $20.6M is in them today. These are the three changes we'd make first, quick wins for this week, and what a 30-day pilot would deliver.</p>
+    <div class="note" role="note">
+      <div>
+        <b>Built from public data only</b>
+        <p>DefiLlama, Neutral's docs, FAQ and blog, and public X, Telegram and Discord numbers as of Nov 24, 2026. We haven't seen your internal data (cohorts, conversion, redemptions, fees), so treat each finding as a starting point. The first week of a pilot checks them against your numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s1">
+    <h2 id="s1">Where Neutral is today</h2>
+    <div class="tiles">
+      <div class="tile hl"><b>$20.6M</b><span>Deposits held today</span></div>
+      <div class="tile"><b>$63.7M</b><span>Peak, Oct 5, 2025</span></div>
+      <div class="tile"><b>$210M+</b><span>Deposited to date</span></div>
+      <div class="tile"><b>9,078</b><span>X followers</span></div>
+      <div class="tile"><b>4,154</b><span>Telegram 1,401 + Discord 2,753</span></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="facts">
+        <tr><th scope="row">Products</th><td>12 vaults: Neutral Autopilot, Market Neutral, Directional, RWA, NT Earn</td></tr>
+        <tr><th scope="row">Chains</th><td>Solana ($19.4M), Robinhood Chain ($1.4M), Ethereum, Monad</td></tr>
+        <tr><th scope="row">Trust</th><td>4 audits (Halborn, Quantstamp, Offside Labs, Adevar Labs); custody via Ceffu, Copper, Fordefi; backed by Solana Labs, YZi Labs, DRW Labs</td></tr>
+        <tr><th scope="row">Growth tools live</th><td>NT Points and VIP tiers, referral revenue share, Builders Code (partners earn up to 50% of the management fee)</td></tr>
+        <tr><th scope="row">X, Nov 11–23</th><td>29 posts; a typical post gets about 1,050 views, 24 likes and 3 replies</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s2">
+    <div class="chart">
+      <div class="chart-head">
+        <span class="label">Deposits held (TVL), Dec 2024 – Nov 2026</span>
+        <span class="label" style="color:var(--accent-text)">−68% from peak</span>
+      </div>
+      <svg id="tvl" viewBox="0 0 860 300" role="img" aria-label="Neutral Trade deposits from December 2024 to November 2026: peak of 63.7 million dollars in October 2025, a fall from 47 to 15 million between April and May 2026, and 20.6 million today"></svg>
+      <p class="cap">First DefiLlama reading of each month; October 2025 shows the Oct 5 peak. Source: DefiLlama.</p>
+    </div>
+    <p class="muted">Two things stand out. Deposits fell from $47M to $15M between April and May 2026, and they've recovered to about $20M since. We'd want to understand May before anything else.</p>
+  </section>
+
+  <section class="fix" aria-labelledby="f1">
+    <span class="num">FIX 01</span>
+    <h2 id="f1">Keep the deposits you already win</h2>
+    <p>The biggest lever is holding money that already came in. Lifetime deposits are 10x what sits in the vaults today.</p>
+    <div class="pfm">
+      <div><span>The problem</span>NT Points accrue evenly, so day 300 earns the same as day 1. Season 2 has run since October 2025 with no announced end or reward.</div>
+      <div class="f"><span>The fix</span>Points and VIP tiers that grow with time staked (2x after 30 days, 3x after 90), perks like first access to capped vaults, and a short performance recap before each redemption day.</div>
+      <div><span>We'd measure</span>The share of each month's new deposits still in a vault 30 days later.</div>
+    </div>
+  </section>
+
+  <section class="fix" aria-labelledby="f2">
+    <span class="num">FIX 02</span>
+    <h2 id="f2">Turn Builders Code into a partner channel</h2>
+    <p>Builders Code is the strongest growth asset Neutral already has, and almost nobody outside knows it exists. Any wallet or app can embed all 12 vaults and keep up to 50% of the management fee.</p>
+    <div class="pfm">
+      <div><span>The problem</span>An integration program with no outreach behind it waits for partners to find it.</div>
+      <div class="f"><span>The fix</span>A target list of 10 Solana wallets, trading apps and yield dashboards whose users hold idle USDC. Pitch each a ready-made "earn" tab powered by Autopilot, then a joint launch with every partner that goes live.</div>
+      <div><span>We'd measure</span>Partners live, and deposits arriving through partner codes each week.</div>
+    </div>
+  </section>
+
+  <section class="fix" aria-labelledby="f3">
+    <span class="num">FIX 03</span>
+    <h2 id="f3">Make X sell the product</h2>
+    <p><a href="https://x.com/TradeNeutral">@TradeNeutral</a> reaches people but rarely starts a conversation. A typical post is seen by about 11.6% of followers, which is healthy, but gets only 3 replies. The strongest proof gets the least reach.</p>
+    <ul class="ev">
+      <li><b>63 likes</b><span>"Retail doesn't have to learn perps to use Hyperliquid": 2.6x a usual post. Plain language wins.</span></li>
+      <li><b>362 views</b><span>"BTC fell 24.6%, our vault rose 0.67%": a third of a usual post. The best proof is buried.</span></li>
+      <li><b>&lt;900</b><span>Views on each referral and points post. The growth programs go unseen.</span></li>
+    </ul>
+    <div class="pfm">
+      <div><span>The problem</span>The feed reads like a product changelog written for traders, not depositors.</div>
+      <div class="f"><span>The fix</span>Write for depositors, pin a weekly scoreboard of every vault against BTC, get the team and trading firms posting, and relaunch referrals as a leaderboard with an end date.</div>
+      <div><span>We'd measure</span>Replies per post, and deposits arriving through X and creator referral codes each week.</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s3">
+    <h2 id="s3">Quick wins for this week</h2>
+    <ol class="wins">
+      <li>Pin a 60-second "how Neutral works" thread: deposit USDC, a vetted firm trades it, you withdraw weekly, and the firm can never touch your funds.</li>
+      <li>Put each vault's trading-firm track record and redemption day on its page, above the deposit button.</li>
+      <li>Announce a two-week referral push with a clear end date and a points bonus for referrals still deposited at the end.</li>
+    </ol>
+  </section>
+
+  <section class="pilot" aria-labelledby="s4">
+    <span class="label" style="color:var(--accent-text)">What a 30-day pilot would deliver</span>
+    <div class="price"><b>$4,000</b><span class="muted">30 days, against one goal you pick: net new deposits, or the share of new deposits still in a vault after 30 days</span></div>
+    <ul>
+      <li>Your X run for the month: proof posts and a weekly scoreboard of every vault against BTC, pointing to Autopilot</li>
+      <li>A two-week referral push, with a points bonus for referrals still deposited at the end</li>
+      <li>A test with 3–5 yield creators outside the US ($1–2k creator budget, paid at cost)</li>
+      <li>Builders Code: a list of 10 target partners, pitched by us, aiming for 2–3 partner calls</li>
+      <li>A weekly report on new deposits and how much stays, from deposit numbers you share with us</li>
+    </ul>
+    <p class="muted" style="font-size:14.5px"><strong style="color:var(--fg)">Month 2:</strong> time-weighted points and VIP rules, written up for your developers, plus the partner launches.</p>
+    <p class="muted" style="font-size:14.5px">If you continue on a monthly plan within two weeks, the $4,000 comes off your first month. <strong style="color:var(--fg)">Next step:</strong> a 15-minute call to agree on the goal and the starting numbers.</p>
+  </section>
+
+  <section class="section" aria-labelledby="s5">
+    <span class="label" id="s5">Sources (public, as of Nov 24, 2026)</span>
+    <ul class="sources">
+      <li><a href="https://defillama.com/protocol/neutral-trade">DefiLlama: Neutral Trade TVL</a></li>
+      <li><a href="https://docs.neutral.trade/">Neutral Trade docs</a> and <a href="https://www.neutral.trade/faq">FAQ</a></li>
+      <li><a href="https://neutraltrade.medium.com/neutral-trade-building-the-internet-capital-yield-engine-11ea764d036c">Neutral Trade: Building the Internet Capital Yield Engine</a></li>
+      <li><a href="https://x.com/TradeNeutral">@TradeNeutral</a> posts Nov 11–23; Telegram and Discord member counts Nov 24</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>afterdrop · users who stay after the drop</span>
+    <span>Telegram <code>t.me/Oxzif</code></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const data = [["Dec 24",17.69],["Jan",20.39],["Feb",34.6],["Mar",51.91],["Apr",33.23],["May",34.44],["Jun",23.16],["Jul",16.07],["Aug",51.79],["Sep",57.87],["Oct 25",63.67],["Nov",52.29],["Dec",45.93],["Jan 26",43.62],["Feb",41.14],["Mar",49.26],["Apr",46.95],["May",14.61],["Jun",13.79],["Jul",11.83],["Aug",12.4],["Sep",13.31],["Oct",24.05],["Nov 1",23.18],["Nov 24",20.63]];
+  const W=860,H=300,L=46,R=18,T=18,B=34, max=70;
+  const x=i=>L+i*(W-L-R)/(data.length-1), y=v=>T+(1-v/max)*(H-T-B);
+  const ns="http://www.w3.org/2000/svg", s=document.getElementById("tvl");
+  const el=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;s.appendChild(e);return e;};
+  const css=getComputedStyle(document.documentElement), c=v=>css.getPropertyValue(v).trim();
+  [0,20,40,60].forEach(v=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:c("--grid")});el("text",{x:0,y:y(v)+4,fill:c("--faint"),"font-size":12,"font-family":"JetBrains Mono, monospace"},"$"+v+"M");});
+  [[0,"DEC 2024"],[10,"OCT 2025"],[17,"MAY 2026"],[24,"NOV 2026"]].forEach(([i,t])=>el("text",{x:x(i),y:H-10,fill:c("--faint"),"font-size":12,"text-anchor":i===0?"start":i===24?"end":"middle","font-family":"JetBrains Mono, monospace"},t));
+  const pts=data.map((d,i)=>[x(i),y(d[1])]);
+  el("path",{d:"M"+pts.map(p=>p.join(" ")).join(" L")+` L${x(24)} ${y(0)} L${x(0)} ${y(0)} Z`,fill:c("--accent"),opacity:.09});
+  el("path",{d:"M"+pts.map(p=>p.join(" ")).join(" L"),fill:"none",stroke:c("--accent"),"stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"});
+  el("rect",{x:x(16),y:T,width:x(17)-x(16),height:H-T-B,fill:c("--fg"),opacity:.05});
+  el("circle",{cx:pts[10][0],cy:pts[10][1],r:5,fill:c("--fg")});
+  el("text",{x:pts[10][0]+10,y:pts[10][1]+4,fill:c("--fg"),"font-size":14,"font-weight":600,"font-family":"Inter Tight, Arial, sans-serif"},"$63.7M peak");
+  el("text",{x:x(17)+10,y:y(47)+4,fill:c("--muted"),"font-size":13,"font-family":"Inter, Arial, sans-serif"},"$47M → $15M in a month");
+  el("circle",{cx:pts[24][0],cy:pts[24][1],r:6,fill:c("--accent")});
+  el("text",{x:pts[24][0]-4,y:pts[24][1]+26,fill:c("--accent-text"),"font-size":14,"font-weight":600,"text-anchor":"end","font-family":"Inter Tight, Arial, sans-serif"},"$20.6M today");
+})();
+</script>
+
+</body></html>
