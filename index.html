@@ -89,6 +89,40 @@
   .strip .label{flex:none}
   .names{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--mute2)}
 
+  /* 12-22 video band: muted and looping while on screen, sound on click. 16:9 on wide screens, 4:5 on phones. */
+  .film{background:#0c0b0a;color:#f5f2ec;padding:clamp(28px,4vw,52px) 0 clamp(26px,3vw,40px)}
+  .film .in{width:min(100%,calc((100vh - 230px)*1.7778));min-width:min(100%,480px);margin:0 auto}
+  .film .screen{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0c0b0a;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+  .film .screen img,.film .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .film .screen video{opacity:0;cursor:pointer}
+  .film .screen video.on{opacity:1}
+  .film .dm{position:absolute;left:42.7%;width:52.3%;top:74.8%;height:13.6%;border-radius:999px;overflow:hidden;text-indent:200%;white-space:nowrap}
+  .film .dm[hidden]{display:none}
+  .film .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .film .ctl{display:flex;gap:10px}
+  .film .ctl[hidden]{display:none}
+  .film .btn-dark{background:#fff;color:var(--ink)}
+  .film button.btn{font-family:inherit;line-height:inherit;cursor:pointer;background:transparent;border:1px solid #3d3a35;color:#f5f2ec}
+  .film button.btn:hover{border-color:#f5f2ec}
+  .film button svg{width:16px;height:16px;flex:none;fill:currentColor}
+  .film .pp{padding:13px 15px}
+  .film :focus-visible{outline:2px solid var(--org);outline-offset:3px}
+  @media (max-width:700px){
+    .film .wrap{padding:0 16px}
+    .film .in{width:100%;min-width:0}
+    .film .screen{aspect-ratio:4/5}
+    .film .dm{left:6%;width:88%;top:86%;height:11%}
+    .film .bar{margin-top:16px;gap:8px}
+    .film .ctl{gap:8px}
+    .film .btn{padding:12px 15px;font-size:14px;gap:8px}
+    .film .pp{padding:12px 13px}
+  }
+  @media (max-width:480px){
+    .film .bar{flex-direction:column-reverse;align-items:stretch;gap:10px}
+    .film .btn{justify-content:center}
+    .film .snd{flex:1}
+  }
+
   /* sections */
   section.block{padding:clamp(72px,9vw,120px) 0}
   .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:44px}
@@ -284,6 +318,28 @@
       <div class="names"><span>Hyperliquid</span><span>Neutral Trade</span><span>HyperFlow</span><span>rooms.fun</span><span>infiniFi</span><span>USD.AI</span><span>Treehouse</span><span>Derive</span><span>Venice</span></div>
     </div>
   </div>
+
+  <section class="film" aria-label="Afterdrop in 23 seconds, video">
+    <div class="wrap"><div class="in">
+      <div class="screen">
+        <picture>
+          <source media="(prefers-reduced-motion:reduce) and (max-width:700px)" srcset="video/still-tall.jpg">
+          <source media="(prefers-reduced-motion:reduce)" srcset="video/still-wide.jpg">
+          <source media="(max-width:700px)" srcset="video/start-tall.jpg">
+          <img src="video/start-wide.jpg" loading="lazy" decoding="async" alt="Launch day: a crowd of dots shows up, then most of them leave. One orange dot stays.">
+        </picture>
+        <video muted playsinline loop preload="none" aria-label="Afterdrop in 23 seconds" data-wide="video/afterdrop-wide.mp4" data-tall="video/afterdrop-tall.mp4"></video>
+        <a class="dm" hidden href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM @afterdrophq for a free audit</a>
+      </div>
+      <div class="bar">
+        <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
+        <div class="ctl" hidden>
+          <button class="btn pp" type="button" aria-label="Pause video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg></button>
+          <button class="btn snd" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg><span>Play with sound</span></button>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
   <section class="block" id="services">
     <div class="wrap">
@@ -562,10 +618,52 @@ document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.gtag) return;
   var h = a.href, method = /x\.com\/messages/.test(h) ? 'x_dm' : /t\.me\//.test(h) ? 'telegram' : '';
   if (!method) return;
-  var where = a.closest('nav') ? 'nav' : a.closest('.hero') ? 'hero' : a.closest('.person') ? 'team' : a.closest('.final') ? 'final' : 'other';
+  var where = a.closest('nav') ? 'nav' : a.closest('.hero') ? 'hero' : a.closest('.film') ? 'video' : a.closest('.person') ? 'team' : a.closest('.final') ? 'final' : 'other';
   gtag('event', 'contact', { method: method, link_location: where, link_text: (a.textContent || '').trim().slice(0, 40) });
   if (/audit|pilot|sprint|apply|DM us|DM @|Message us|Talk to us/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
 });
+</script>
+<script>
+// video band: loads only once someone starts scrolling to it, plays muted while on screen, sound on click
+(function(){
+  var film = document.querySelector('.film'); if (!film || !window.IntersectionObserver) return;
+  var v = film.querySelector('video'), pp = film.querySelector('.pp'), snd = film.querySelector('.snd'), label = snd.querySelector('span');
+  var tall = matchMedia('(max-width:700px)');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  var stopped = still, seen = false; // stopped: the visitor paused it, or asked for no motion
+  var I = { play: 'M4 2.5v11l9-5.5z', pause: 'M4 3h3v10H4zM9 3h3v10H9z', on: 'M2 6v4h2.6L8 13V3L4.600 6zM10 5.200v5.600a3 3 0 0 0 0-5.600zM10 2.300v1.500a4.500 4.500 0 0 1 0 8.400v1.500a6 6 0 0 0 0-11.400z', off: 'M2 6v4h2.6L8 13V3L4.600 6zM10 6.100l1-1 1.500 1.500L14 5.100l1 1L13.500 7.600 15 9.100l-1 1-1.500-1.500L11 10.100l-1-1 1.500-1.500z' };
+  function icon(b, d){ b.querySelector('path').setAttribute('d', d); }
+  function paint(){
+    var p = !v.paused && !v.ended;
+    icon(pp, p ? I.pause : I.play); pp.setAttribute('aria-label', p ? 'Pause video' : 'Play video');
+    var loud = p && !v.muted;
+    icon(snd, loud ? I.off : I.on); label.textContent = loud ? 'Sound off' : 'Play with sound';
+  }
+  function load(){ var s = v.dataset[tall.matches ? 'tall' : 'wide']; if (v.getAttribute('src') !== s) { v.preload = 'auto'; v.src = s; } }
+  function play(){ load(); var r = v.play(); if (r) r.catch(paint); }
+  function quiet(){ v.muted = true; v.loop = true; }
+  ['play', 'pause', 'ended', 'volumechange'].forEach(function(e){ v.addEventListener(e, paint); });
+  v.addEventListener('playing', function(){ v.classList.add('on'); });
+  var dm = film.querySelector('.dm'); // the button drawn at the end of the video is a real link while it shows
+  ['timeupdate', 'seeked', 'ended'].forEach(function(e){ v.addEventListener(e, function(){ dm.hidden = v.currentTime < 19; }); });
+  v.addEventListener('ended', function(){ stopped = true; quiet(); }); // with sound it plays once and rests on the last frame
+  function toggle(){ if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } }
+  pp.addEventListener('click', toggle); v.addEventListener('click', toggle);
+  snd.addEventListener('click', function(){
+    if (!v.paused && !v.muted) { quiet(); return; }
+    stopped = false; load(); v.muted = false; v.loop = false; try { v.currentTime = 0; } catch (_) {} play();
+  });
+  if (tall.addEventListener) tall.addEventListener('change', function(){ // phone turned sideways: swap the shape, keep the place
+    if (!v.getAttribute('src')) return; var t = v.currentTime, p = !v.paused; load();
+    v.addEventListener('loadedmetadata', function(){ v.currentTime = t; if (p) play(); }, { once: true });
+  });
+  if (!still) new IntersectionObserver(function(e, o){ if (e[0].isIntersecting) { load(); o.disconnect(); } }, { threshold: .05 }).observe(film); // first scroll, so it never slows the page opening
+  new IntersectionObserver(function(e){
+    seen = e[e.length - 1].intersectionRatio >= .35;
+    if (seen && !stopped) play(); else if (!seen && !v.paused) { v.pause(); if (!v.muted) quiet(); }
+  }, { threshold: [0, .35, .6] }).observe(film.querySelector('.screen'));
+  film.querySelector('.ctl').hidden = false; paint();
+})();
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
