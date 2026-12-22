@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=860"><title>PopDEX Audit · afterdrop</title>
+<meta name="description" content="A free two-page audit of PopDEX: who does the trading, three places we think it loses traders, and what we would fix first.">
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--canvas:#faf8f4;--soft:#f3efe7;--ink:#16140f;--ink2:#3b3831;--mute:#6f6b62;--line:#e6e0d4;--org:#ff5a1f;--deep:#c8410b;--mid:#f7b697;--pale:#ddd5c6;--dark:#121110;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",-apple-system,Arial,sans-serif}
+@page{size:8.5in 11in;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{background:#e9e5dc}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;margin:28px auto;background:var(--canvas);position:relative;overflow:hidden}
+@media print{html{background:none}.page{margin:0;break-after:page}.page:last-of-type{break-after:auto}}
+.pad{padding:0 .6in}i,em{font-style:normal}
+.cover{position:relative;height:4.05in;color:#f6f1e8;background:var(--dark) url(../img/audit-oxley-grain.jpg) center/cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,.95) 0%,rgba(18,17,16,.82) 48%,rgba(18,17,16,.2) 100%)}
+.cover>*{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:.4in;font-size:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}.brand img{width:23px;height:23px;border-radius:6px}
+.top .meta{color:rgba(246,241,232,.7)}
+.for{display:flex;align-items:center;gap:9px;margin-top:.5in;font-size:13px;color:rgba(246,241,232,.82)}.for img{width:24px;height:24px;border-radius:6px}
+h1{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1.02;letter-spacing:-.012em;margin-top:14px}h1 em{font-style:italic;color:#ff8a5c}
+.lede{font-size:14.5px;line-height:1.55;color:rgba(246,241,232,.86);max-width:5.7in;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:-.36in .6in 0;position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px}
+.stats div{padding:16px 16px 15px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:33px;line-height:1}.stats span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:7px}
+h2{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.08}
+.sub{font-size:13px;line-height:1.5;color:var(--ink2);margin-top:7px}
+.strip{display:flex;gap:3px;height:58px;margin-top:16px}.strip i{min-width:0;flex-basis:0!important}.strip i{border-radius:5px;display:flex;align-items:flex-end;padding:7px 8px}.strip b{font-weight:600;font-size:12px;color:#2a0f04}
+.o{background:var(--org)}.m{background:var(--mid)}.p{background:var(--pale)}
+.keys{position:relative;height:36px;margin-top:9px;font-size:12px;line-height:1.35;color:var(--ink2)}.keys>div{position:absolute;white-space:nowrap}.keys b{display:block;font-weight:600;color:var(--ink);font-size:13px}
+.two{display:grid;grid-template-columns:1.22fr 1fr;gap:.42in;margin-top:.36in}
+.bars{display:flex;gap:7px;height:150px;margin-top:14px;padding-top:18px;border-bottom:1px solid var(--line)}
+.bars .c{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bars i{width:100%;background:var(--pale);border-radius:4px 4px 0 0}
+.bars .pk i{background:var(--mid)}.bars .now i{background:var(--org)}.bars span{font-size:10.5px;font-weight:500;white-space:nowrap;margin-bottom:4px}
+.bars em{position:absolute;top:calc(100% + 6px);font-size:11px;color:var(--mute);white-space:nowrap}
+.good{list-style:none;margin-top:10px}.good li{font-size:13px;line-height:1.48;color:var(--ink2);padding:9px 0;border-top:1px solid var(--line)}.good li:first-child{border:0;padding-top:2px}.good b{color:var(--ink);font-weight:600}
+.src{position:absolute;left:.6in;right:.6in;bottom:.3in;font-size:10px;line-height:1.45;color:var(--mute)}
+.p2{display:flex;justify-content:space-between;align-items:center;padding-top:.38in;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}.p2 .brand{color:var(--ink);font-size:14px}.p2 .brand img{width:20px;height:20px}
+.prob{display:grid;grid-template-columns:1fr 2.55in;gap:.36in;padding:22px 0 23px;border-bottom:1px solid var(--line);align-items:center}
+.prob h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.08}.prob h3 i{color:var(--org);margin-right:9px}
+.prob p{font-size:13px;line-height:1.48;color:var(--ink2);margin-top:8px}
+.fix{background:#fdeee5;border-radius:9px;padding:10px 13px;color:var(--ink)!important}.fix b{color:var(--deep);font-weight:600}
+.cap{font-size:11.5px;line-height:1.4;color:var(--mute);margin-top:9px}.cap b{color:var(--deep);font-weight:600}
+.slots{display:flex;gap:5px}.slots div{flex:1}.slots i{display:block;height:11px;border-radius:3px;margin-bottom:3px}.slots em{display:block;text-align:center;font-size:10.5px;color:var(--mute);margin-top:4px}
+.shot{position:relative;border-radius:10px;overflow:hidden;background:#111;height:1.48in}.shot img{position:absolute;width:3.72in;left:0;top:0}
+.ring{position:absolute;border:2px solid var(--org);border-radius:7px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:5px}.dots i{aspect-ratio:1;border-radius:50%}
+.dl{font-size:12px;color:var(--ink2);margin-top:11px}.dl:first-child{margin-top:0}.dl b{color:var(--ink);font-weight:600}
+.end{position:absolute;left:.6in;right:.6in;bottom:.68in;border-radius:14px;color:#f6f1e8;background:var(--dark) url(../img/audit-oxley-grain.jpg) 60% 50%/cover;overflow:hidden}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,.95),rgba(18,17,16,.72))}
+.end>div{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:.35in;padding:18px 22px;align-items:center}
+.end h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1}.end p{font-size:13px;line-height:1.5;color:rgba(246,241,232,.86);margin-top:6px}.end .r{border-left:1px solid rgba(255,255,255,.2);padding-left:.3in}.end .r b{display:block;font-weight:600;font-size:15px;color:#ff8a5c}
+.back{display:block;width:8.5in;margin:22px auto -10px;font-size:14px;color:#6f6b62;text-decoration:none}@media print{.back{display:none}}
+</style></head><body><a class="back" href="../#full">← All audits</a>
+<section class="page"><div class="cover"><div class="pad">
+<div class="top"><div class="brand"><img src="../img/logo.png" alt="">afterdrop</div><div class="meta">Free audit · Dec 22, 2026</div></div>
+<div class="for"><img src="../img/audit-popdex-logo.jpg" alt="">For the PopDEX team</div>
+<h1>Traders are showing up.<br><em>Six wallets do most of the trading.</em></h1>
+<p class="lede">The Trading Cup passed $1 billion in just over 8 days. We looked at PopDEX the way a new visitor would and read the Cup leaderboards. Here are three places we think you lose people, and what we'd fix first.</p>
+</div></div>
+<div class="stats"><div><b>$1.02B</b><span>traded in the Cup so far</span></div><div><b>$5.5M</b><span>in fees since Sep 30</span></div><div><b>$289k</b><span>in this week's MegaPop draw</span></div><div><b>$131k</b><span>biggest single MegaPop win</span></div></div>
+<div class="pad" style="margin-top:.36in">
+<h2>Who did the $1.02B of Cup trading</h2>
+<p class="sub">If the biggest wallet stops tomorrow, 11% of the Cup's trading goes with it.</p>
+<div class="strip" role="img" aria-label="Six wallets did 56 percent of Cup trading, the next 44 did 33 percent, everyone else 12 percent"><i class="o" style="flex:11.4"><b>11%</b></i><i class="o" style="flex:11.1"><b>11%</b></i><i class="o" style="flex:11.1"><b>11%</b></i><i class="o" style="flex:10.0"><b>10%</b></i><i class="o" style="flex:7.7"><b>8%</b></i><i class="o" style="flex:4.6"><b>5%</b></i><i class="m" style="flex:32.6"></i><i class="p" style="flex:11.6"></i></div>
+<div class="keys"><div><b>6 wallets: 56%</b>One block for each wallet</div><div style="left:60.2%"><b>Next 44 wallets: 33%</b></div><div style="right:0"><b>The rest: 12%</b></div></div>
+<div class="two"><div><h2>Fees doubled, then fell back</h2><p class="sub">Fees each week, Monday to Sunday. The Cup's first week was 13% up on the week before.</p><div class="bars"><div class="c"><span>$117k</span><i style="height:9.7%"></i><em>Oct 5</em></div><div class="c"><span></span><i style="height:12.3%"></i><em></em></div><div class="c"><span></span><i style="height:17.2%"></i><em></em></div><div class="c"><span></span><i style="height:23.3%"></i><em></em></div><div class="c"><span></span><i style="height:32.5%"></i><em>Nov 2</em></div><div class="c"><span></span><i style="height:52.3%"></i><em></em></div><div class="c"><span>$635k</span><i style="height:52.6%"></i><em></em></div><div class="c"><span></span><i style="height:43.6%"></i><em></em></div><div class="c pk"><span>$1.21M</span><i style="height:100.0%"></i><em>Nov 30</em></div><div class="c"><span>$545k</span><i style="height:45.1%"></i><em></em></div><div class="c now"><span>$619k</span><i style="height:51.2%"></i><em>Dec 14</em></div></div></div>
+<div><h2>What's already working</h2><ul class="good"><li><b>Growth is real.</b> Last week's fees were 5x the week of Oct 5.</li><li><b>MegaPop pays out.</b> Monday's draw had 5,219 winning tickets.</li><li><b>No wallet needed.</b> Your docs say new traders can log in with just an email.</li></ul></div></div>
+</div>
+<p class="src">Public data only, read Dec 22, 2026 around 18:00 UTC: PopDEX's Trading Cup and MegaPop pages, its docs, and DefiLlama for fees. Shares are rounded, so they add up to 101%. We haven't seen your internal numbers.</p>
+</section>
+<section class="page"><div class="pad">
+<div class="p2"><div class="brand"><img src="../img/logo.png" alt="">afterdrop</div><div>PopDEX audit · three problems, three first fixes</div></div>
+<div class="prob"><div><h3><i>1</i>The same traders win almost every day</h3>
+<p>In the first 8 days, 80 daily prizes went to just 20 wallets. Five of them won every single day. A smaller trader has little chance: 50th place in week one took $1.48M of trading and paid $20.</p>
+<p class="fix"><b>Fix first:</b> keep the big leaderboard and add a small prize for showing up, like trading on 4 days in one week.</p></div>
+<div><div class="slots"><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>1</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>2</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>3</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>4</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>5</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>6</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>7</em></div><div><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><em>8</em></div></div><p class="cap">Daily prizes, Cup days 1 to 8. <b>Orange</b> is the five wallets that won every day.</p></div></div>
+<div class="prob"><div><h3><i>2</i>The best reason to come back is hidden</h3>
+<p>MegaPop runs every Monday, and one trader won $131,227 in November. But before you log in, the trading screen never mentions it. It's under More, then Rewards. The Cup gets its own button, and the Cup ends Jan 11.</p>
+<p class="fix"><b>Fix first:</b> put the Monday countdown next to the Cup button, and put that $131,227 win on your homepage.</p></div>
+<div><div class="shot"><img src="../img/audit-popdex-menu.jpg" alt="PopDEX trading screen with the More menu open"><span class="ring" style="left:.955in;top:.70in;width:1.0in;height:.165in"></span></div><p class="cap">Your trading screen on Dec 22, with the menu open.</p></div></div>
+<div class="prob" style="border:0"><div><h3><i>3</i>Half of your biggest newcomers went quiet</h3>
+<p>We followed the 50 biggest newcomers from week one. They traded $78M. Forty of them won no daily or weekly prize, and 30 hours into week two, half of the 50 hadn't traded again.</p>
+<p class="fix"><b>Fix first:</b> three short messages to every new trader, if they don't get them already: after their first trade, before Monday's draw, and after it. Start with the 25 who went quiet.</p></div>
+<div><p class="dl"><b>Won a prize:</b> 8 of 10 came back</p><div class="dots"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i></div><p class="dl"><b>No prize:</b> 17 of 40 came back</p><div class="dots"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div><p class="cap"><b>Orange</b> has traded again. Prize winners also trade bigger, so the prize may not be why.</p></div></div>
+</div>
+<div class="end"><div><div><h3>All three are worth doing before Jan 11</h3><p>That's when the Cup ends and you find out who stays. The fixes are yours either way. The number to watch: of everyone who traded this week, how many trade again next week?</p></div><div class="r"><b>Want one for your project?</b><p>It's free, 2 pages, and yours to keep. DM <a href="https://x.com/afterdrophq" style="color:#fff">@afterdrophq</a> on X.</p></div></div></div>
+<p class="src">Week two started Dec 21, 12:00 UTC. "Traded again" counts Cup volume after that time. Prize amounts and rankings are from PopDEX's own pages. @afterdrophq · afterdrophq.github.io</p>
+</section></body></html>
