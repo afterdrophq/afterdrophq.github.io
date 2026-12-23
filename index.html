@@ -81,16 +81,9 @@
   .hero h1 em{font-style:italic;color:var(--org-deep)}
   .hero p.lede{font-size:clamp(18px,1.7vw,21px);font-weight:300;color:var(--ink2);max-width:520px;letter-spacing:-.01em;line-height:1.5}
   .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .stack{position:relative;height:500px;perspective:1800px}
-  .stack .sc{position:absolute;width:620px;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 40px 70px -24px rgba(40,22,8,.38),0 14px 26px -14px rgba(40,22,8,.22),0 0 0 1px rgba(20,16,10,.08);
-    transform:rotateY(-16deg) rotateX(7deg) rotateZ(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .stack .sc{aspect-ratio:16/9}
-  .stack .s1{top:250px;left:130px}.stack .s2{top:125px;left:65px}.stack .s3{top:0;left:0}
-  .stack:hover .s3{transform:rotateY(-10deg) rotateX(5deg) rotateZ(1deg) translateY(-8px)}
-  /* phones and small tablets: no cards (unreadable that small), bigger headline */
   @media (max-width:980px){
     .hero{padding:clamp(44px,11vw,84px) 0 clamp(40px,10vw,72px)}
-    .hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{display:none}
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
     .hero h1{font-size:clamp(54px,18.2vw,116px);line-height:.92;margin-bottom:22px}
     .hero p.lede{max-width:560px}
   }
@@ -324,10 +317,62 @@
   .final .box::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,17,16,.92) 0%,rgba(18,17,16,.7) 42%,rgba(18,17,16,.15) 80%,rgba(18,17,16,0))}
   .final .shader canvas{width:100%!important;height:100%!important;display:block}
 </style>
+<style>
+  /* 12-23 dark top: hero + projects share one scene (Blender loop, 5 s, no seam), which runs straight into the video band */
+  :root{--night:#060505;--paper:#f6f3ee;--fog:#a8a29a}
+  nav{transition:background .4s,border-color .4s,color .4s}
+  nav .links,nav .btn,nav .brand path{transition:color .3s,background .3s,stroke .4s}
+  nav.dark{background:var(--night);border-color:rgba(255,255,255,.08);color:var(--paper)}
+  nav.dark .links{color:#c9c4bb}nav.dark .links a:hover{color:#fff}
+  nav.dark .brand path{stroke:var(--paper)}
+  nav.dark .btn-dark{background:var(--paper);color:var(--ink);box-shadow:none}nav.dark .btn-dark:hover{background:#fff}
+  .night{position:relative;background:var(--night);color:var(--paper);overflow:hidden;isolation:isolate}
+  .scene{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;display:block}
+  .scene video{opacity:0}.scene video.on{opacity:1}
+  .scene::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,var(--night) 0%,rgba(6,5,5,.93) 26%,rgba(6,5,5,.62) 43%,rgba(6,5,5,0) 60%),
+    linear-gradient(0deg,var(--night) 0%,rgba(6,5,5,.72) 15%,rgba(6,5,5,0) 38%)}
+  .night .hero{display:flex;align-items:center;min-height:clamp(500px,calc(100svh - 280px),800px);padding:clamp(48px,6vw,84px) 0}
+  .night .hero .wrap{display:block;width:100%}
+  .night .hero h1{font-size:clamp(64px,8.6vw,128px);line-height:.9;margin-bottom:28px;color:#fff}
+  .night .hero h1 em{color:var(--org)}
+  .ln{display:block;overflow:hidden;padding:.06em .14em .2em 0;margin:0 -.14em -.2em 0;white-space:nowrap}.ln>span{display:block}
+  .night .hero p.lede{color:#d6d1c8;max-width:500px}
+  .night .btn-dark{background:var(--paper);color:var(--ink);box-shadow:none}.night .btn-dark:hover{background:#fff}
+  .night .btn-ghost{background:rgba(6,5,5,.35);border-color:rgba(255,255,255,.24);color:var(--paper)}.night .btn-ghost:hover{border-color:#fff}
+  .night .hero .note{color:var(--fog);margin-top:24px}
+  .night .hero .note a{color:var(--paper);border-color:rgba(255,255,255,.28)}.night .hero .note a:hover{border-color:#fff}
+  .night .strip{border:0}.night .strip .wrap{padding-top:0;padding-bottom:34px}
+  .night .strip .label{color:var(--fog)}.night .strip .all{color:var(--paper)}.night .strip .all .arr{color:var(--org)}
+  .night .feat{background:rgba(15,13,12,.86);border-color:rgba(255,255,255,.10);box-shadow:none;margin-top:16px}
+  .night .feat li+li{border-color:rgba(255,255,255,.08)}
+  .night .feat a:hover{background:rgba(255,255,255,.055)}
+  .night .feat b{color:var(--paper)}.night .feat p{color:var(--fog)}.night .feat p strong{color:#fff;transition:color .25s}
+  .night .feat a:hover strong{color:var(--org)}
+  .night .feat img{box-shadow:0 0 0 1px rgba(255,255,255,.10)}
+  .still{position:absolute;right:22px;top:22px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(6,5,5,.4);color:#c9c4bb;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s}
+  .still[hidden]{display:none}.still:hover{border-color:#fff;color:#fff}.still svg{width:12px;height:12px;fill:currentColor}
+  .night :focus-visible{outline:2px solid var(--org);outline-offset:3px}
+  /* the video band's dots: dark above, page color below */
+  .film{background:linear-gradient(var(--night) 50%,var(--canvas) 50%)}
+  @media (max-width:980px){
+    .scene{top:auto;bottom:var(--sb,218px);height:auto;aspect-ratio:4/5}
+    .scene img,.scene video{object-position:50% 50%}
+    .scene::after{background:linear-gradient(180deg,var(--night) 0%,rgba(6,5,5,.55) 24%,rgba(6,5,5,0) 42%),linear-gradient(0deg,var(--night) 0%,rgba(6,5,5,0) 26%)}
+    .night .hero{display:block;min-height:0;padding:clamp(40px,10vw,76px) 0 88vw}
+    .night .hero h1{font-size:clamp(56px,18.6vw,132px);margin-bottom:20px}
+    .night .hero p.lede{max-width:560px}
+    .night .feat{background:none;border:0}
+    .night .feat li,.night .feat li+li{background:rgba(20,18,16,.94);border-color:rgba(255,255,255,.10)}
+    .still{right:16px;top:auto;bottom:calc(var(--sb,218px) + 14px)}
+  }
+  @media (prefers-reduced-motion:reduce){.scene video{display:none}}
+</style>
 </head>
 <body>
 
-<nav>
+<nav class="dark">
   <div class="wrap">
     <a class="brand" href="#top"><svg width="30" height="22" viewBox="0 0 38 28" aria-hidden="true"><path d="M3 25 L14 4 L21 17 L30 17" fill="none" stroke="#16140f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="17" r="3.4" fill="#ff5a1f"/></svg>afterdrop</a>
     <div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#how">Process</a><a href="#pricing">Pricing</a><a href="#work">Work</a></div>
@@ -336,21 +381,26 @@
 </nav>
 
 <main id="top">
+  <div class="night">
+  <div class="scene" aria-hidden="true">
+    <picture>
+      <source media="(prefers-reduced-motion:reduce) and (max-width:980px)" srcset="video/hero-tall-still.jpg">
+      <source media="(prefers-reduced-motion:reduce)" srcset="video/hero-wide-still.jpg">
+      <source media="(max-width:980px)" srcset="video/hero-tall.jpg">
+      <img src="video/hero-wide.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
+    <video muted playsinline loop preload="none" tabindex="-1" data-wide="video/hero-wide.mp4" data-tall="video/hero-tall.mp4"></video>
+  </div>
   <section class="hero">
     <div class="wrap">
       <div>
-                <h1>Growth for<br><em>crypto teams.</em></h1>
+                <h1><span class="ln"><span>Growth for</span></span> <span class="ln"><span><em>crypto teams.</em></span></span></h1>
         <p class="lede">Most crypto marketing buys attention that's gone by Friday. We run the marketing that brings users in, then track who's still there in month two.</p>
         <div class="ctas">
           <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#work">See our work</a>
         </div>
-        <p class="note"><span class="spots"><i></i>3 spots for January</span> across all plans, from $4k. <a href="#pricing">See pricing</a> or <a href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM us on X</a></p>
-      </div>
-      <div class="stack" aria-hidden="true">
-        <div class="sc s1"><picture><source media="(max-width:980px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/infinifi.jpg" alt=""></picture></div>
-        <div class="sc s2"><picture><source media="(max-width:980px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/liquidv.jpg" alt=""></picture></div>
-        <div class="sc s3"><picture><source media="(max-width:980px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/hl-teardown.jpg" alt=""></picture></div>
+        <p class="note">Taking on 3 teams in January. <a href="#pricing">Plans from $4k</a></p>
       </div>
     </div>
   </section>
@@ -367,6 +417,8 @@
         <li><a href="img/collectorcrypt-audit.jpg" target="_blank" rel="noopener"><span class="who"><img src="img/logos/collector.png" width="30" height="30" alt=""><b>Collector Crypt</b></span><p><strong class="num">3 fixes</strong>to bring card collectors back</p></a></li>
       </ul>
     </div>
+  </div>
+  <button class="still" type="button" hidden aria-label="Pause the background motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
   </div>
 
   <section class="film" aria-label="Afterdrop in 23 seconds, video">
@@ -455,7 +507,7 @@
         <div><p class="label"><i></i>Pricing</p><h2>Packages</h2></div>
         <p>Start with a 30-day sprint, then keep the plan that fits. One onboarding call, we handle the rest. Final price depends on scope; paid exposure (KOLs, ads, media) is billed separately.</p>
       </div>
-      <p class="pkspots"><span class="spots"><i></i>3 spots for January</span> · we take on 3 teams a month across all plans, so each one gets the two of us</p>
+      <p class="pkspots">Taking on 3 teams in January across all plans, so each one gets the two of us.</p>
       <div class="pk">
         <article class="pkc start"><span class="flag">Start here</span>
           <div><h3>30-Day Retention Sprint</h3><p class="when">Your first month · one goal</p></div>
@@ -659,7 +711,7 @@
             <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
             <a class="btn btn-ghost" href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM us on X</a>
           </div>
-          <p class="fspots"><span class="spots"><i></i>3 spots for January</span> · we reply within a day</p>
+          <p class="fspots">Taking on 3 teams in January. We reply within a day.</p>
         </div>
       </div>
     </div>
@@ -681,6 +733,25 @@ document.addEventListener('click', function(e){
   gtag('event', 'contact', { method: method, link_location: where, link_text: (a.textContent || '').trim().slice(0, 40) });
   if (/audit|pilot|sprint|apply|DM us|DM @|Message us|Talk to us/i.test(a.textContent || '')) gtag('event', 'generate_lead', { method: method, link_location: where });
 });
+</script>
+<script>
+// dark top: the loop plays while it is on screen; the still picture stays if motion or data is limited
+(function(){
+  var n = document.querySelector('.night'), v = n.querySelector('.scene video'), b = n.querySelector('.still'), nav = document.querySelector('nav'), film = document.querySelector('.film');
+  var strip = n.querySelector('.strip'), tall = matchMedia('(max-width:980px)');
+  function fit(){ n.style.setProperty('--sb', strip.offsetHeight + 'px'); } fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  // the menu bar is dark until the video has scrolled past it
+  if (window.IntersectionObserver) new IntersectionObserver(function(e){ nav.classList.toggle('dark', e[e.length - 1].isIntersecting); }, { rootMargin: '-67px 0px 1000000px 0px' }).observe(film.querySelector('.in'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || !window.IntersectionObserver) return;
+  var off = false, seen = true;
+  function src(){ var s = v.dataset[tall.matches ? 'tall' : 'wide']; if (v.getAttribute('src') !== s) { v.classList.remove('on'); v.preload = 'auto'; v.src = s; } }
+  function play(){ if (off || !seen) return; src(); var r = v.play(); if (r) r.catch(function(){}); }
+  function paint(){ b.querySelector('path').setAttribute('d', off ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z'); b.setAttribute('aria-label', off ? 'Play the background motion' : 'Pause the background motion'); }
+  v.addEventListener('playing', function(){ v.classList.add('on'); b.hidden = false; });
+  b.addEventListener('click', function(){ off = !off; if (off) v.pause(); else play(); paint(); });
+  new IntersectionObserver(function(e){ seen = e[e.length - 1].isIntersecting; if (seen) play(); else v.pause(); }, { threshold: .02 }).observe(n.querySelector('.hero'));
+  if (tall.addEventListener) tall.addEventListener('change', play);
+})();
 </script>
 <script>
 // video band: loads only once someone starts scrolling to it, plays muted while on screen, sound on click
@@ -772,23 +843,15 @@ document.addEventListener('click', function(e){
   // native scrolling (no scroll-jacking: it felt laggy); in-page links use CSS smooth scroll with an offset for the nav
   // hero intro
   var ease = 'power3.out';
-  gsap.from('.hero h1, .hero .lede, .hero .ctas, .hero .note', { y: 26, opacity: 0, duration: 1, ease: ease, stagger: 0.09, delay: 0.05 });
-  var cards = gsap.utils.toArray('.stack .sc');
-  if (window.innerWidth > 980) {
-    gsap.from(cards.slice().reverse(), { y: 80, opacity: 0, duration: 1.3, ease: 'power4.out', stagger: 0.12, delay: 0.25 });
-    // depth on scroll: back cards drift slower than the front one
-    cards.forEach(function(c, i){
-      gsap.to(c, { yPercent: [-14, -8, -3][i] || 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    });
-    // gentle tilt toward the cursor
-    var stack = document.querySelector('.stack');
-    var rx = gsap.quickTo(stack, 'rotationX', { duration: 0.8, ease: ease }), ry = gsap.quickTo(stack, 'rotationY', { duration: 0.8, ease: ease });
-    gsap.set(stack, { transformPerspective: 1600, transformStyle: 'preserve-3d' });
-    document.querySelector('.hero').addEventListener('mousemove', function(e){
-      var r = stack.getBoundingClientRect();
-      ry(((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 8);
-      rx(-((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * 6);
-    });
+  gsap.from('.hero .ln > span', { yPercent: 108, duration: 1.25, ease: 'expo.out', stagger: 0.11, delay: 0.08 });
+  gsap.from('.hero .lede, .hero .ctas, .hero .note', { y: 22, opacity: 0, duration: 1.1, ease: ease, stagger: 0.09, delay: 0.42 });
+  gsap.from('.strip .top, .feat li', { y: 26, opacity: 0, duration: 1, ease: ease, stagger: 0.06, delay: 0.7, clearProps: 'transform,opacity' });
+  gsap.from('.scene', { opacity: 0, duration: 1.4, ease: 'power2.out' });
+  if (window.innerWidth > 980 && matchMedia('(hover:hover)').matches) {
+    // depth: the scene leans a few pixels with the cursor (nothing tied to scroll: it dropped video frames)
+    gsap.set('.scene', { scale: 1.035 });
+    var sx = gsap.quickTo('.scene', 'x', { duration: 1.4, ease: ease }), sy = gsap.quickTo('.scene', 'y', { duration: 1.4, ease: ease });
+    document.querySelector('.hero').addEventListener('mousemove', function(e){ sx((.5 - e.clientX / innerWidth) * 26); sy((.5 - e.clientY / innerHeight) * 14); });
   }
 
   // reveal on scroll, once
