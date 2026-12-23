@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=860"><title>stHYPE restaking audit | afterdrop</title>
+<meta name="description" content="A free two-page audit of stHYPE restaking: why 95% of stHYPE is not in it, three problems, and what we would fix first.">
+<link rel="canonical" href="https://afterdrop.xyz/audits/sthype.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="afterdrop">
+<meta property="og:url" content="https://afterdrop.xyz/audits/sthype.html">
+<meta property="og:title" content="stHYPE restaking audit | afterdrop">
+<meta property="og:description" content="A free two-page audit of stHYPE restaking: why 95% of stHYPE is not in it, three problems, and what we would fix first.">
+<meta property="og:image" content="https://afterdrop.xyz/img/audit-sthype-sm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@afterdrophq">
+<meta name="twitter:image" content="https://afterdrop.xyz/img/audit-sthype-sm.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Restaking pays 5.40%. 95% of stHYPE isn't in it.", "description": "A free two-page audit of stHYPE restaking: why 95% of stHYPE is not in it, three problems, and what we would fix first.", "image": "https://afterdrop.xyz/img/audit-sthype-sm.jpg", "datePublished": "2026-12-23", "mainEntityOfPage": "https://afterdrop.xyz/audits/sthype.html", "about": "stHYPE", "author": {"@type": "Organization", "name": "afterdrop", "url": "https://afterdrop.xyz/"}, "publisher": {"@type": "Organization", "name": "afterdrop", "url": "https://afterdrop.xyz/", "logo": "https://afterdrop.xyz/img/logo.png"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1KM3DJMEM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P1KM3DJMEM');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="t.me/"],a[href*="x.com/messages"],a[href*="x.com/afterdrophq"]');if(!a)return;var m=a.href.indexOf('t.me/')>-1?'telegram':a.href.indexOf('/messages')>-1?'x_dm':'x_profile';gtag('event','contact',{method:m,link_location:'audit',link_text:(a.textContent||'').trim().slice(0,40)});if(m!=='x_profile')gtag('event','generate_lead',{method:m,link_location:'audit'});});</script>
+<link rel="icon" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=block" rel="stylesheet"><style>
+:root{--canvas:#faf8f4;--soft:#f3efe7;--ink:#16140f;--ink2:#3b3831;--mute:#6f6b62;--line:#e6e0d4;--org:#ff5a1f;--deep:#c8410b;--mid:#f7b697;--pale:#ddd5c6;--dark:#121110;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",-apple-system,Arial,sans-serif}
+@page{size:8.5in 11in;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{background:#e9e5dc}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;margin:28px auto;background:var(--canvas);position:relative;overflow:hidden}
+@media print{html{background:none}.page{margin:0;break-after:page}.page:last-of-type{break-after:auto}}
+.pad{padding:0 .6in}i,em{font-style:normal}
+.cover{position:relative;height:4.05in;color:#f6f1e8;background:var(--dark) url(../img/audit-oxley-grain.jpg) center/cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,.95) 0%,rgba(18,17,16,.82) 48%,rgba(18,17,16,.2) 100%)}
+.cover>*{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:.4in;font-size:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}.brand img{width:23px;height:23px;border-radius:6px}
+.top .meta{color:rgba(246,241,232,.7)}
+.for{display:flex;align-items:center;gap:9px;margin-top:.5in;font-size:13px;color:rgba(246,241,232,.82)}.for img{width:24px;height:24px;border-radius:6px}
+h1{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1.02;letter-spacing:-.012em;margin-top:14px}h1 em{font-style:italic;color:#ff8a5c}
+.lede{font-size:14.5px;line-height:1.55;color:rgba(246,241,232,.86);max-width:5.7in;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:-.36in .6in 0;position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px}
+.stats div{padding:16px 16px 15px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:33px;line-height:1}.stats span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:7px}
+h2{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.08}
+.sub{font-size:13px;line-height:1.5;color:var(--ink2);margin-top:7px}
+.strip{display:flex;gap:3px;height:58px;margin-top:16px}.strip i{min-width:0;flex-basis:0!important}.strip i{border-radius:5px;display:flex;align-items:flex-end;padding:7px 8px}.strip b{font-weight:600;font-size:12px;color:#2a0f04}
+.o{background:var(--org)}.m{background:var(--mid)}.p{background:var(--pale)}
+.keys{position:relative;height:36px;margin-top:9px;font-size:12px;line-height:1.35;color:var(--ink2)}.keys>div{position:absolute;white-space:nowrap}.keys b{display:block;font-weight:600;color:var(--ink);font-size:13px}
+.two{display:grid;grid-template-columns:1.22fr 1fr;gap:.42in;margin-top:.36in}
+.bars{display:flex;gap:7px;height:150px;margin-top:14px;padding-top:18px;border-bottom:1px solid var(--line)}
+.bars .c{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bars i{width:100%;background:var(--pale);border-radius:4px 4px 0 0}
+.bars .pk i{background:var(--mid)}.bars .now i{background:var(--org)}.bars span{font-size:10.5px;font-weight:500;white-space:nowrap;margin-bottom:4px}
+.bars em{position:absolute;top:calc(100% + 6px);font-size:11px;color:var(--mute);white-space:nowrap}
+.good{list-style:none;margin-top:10px}.good li{font-size:13px;line-height:1.48;color:var(--ink2);padding:9px 0;border-top:1px solid var(--line)}.good li:first-child{border:0;padding-top:2px}.good b{color:var(--ink);font-weight:600}
+.src{position:absolute;left:.6in;right:.6in;bottom:.3in;font-size:10px;line-height:1.45;color:var(--mute)}
+.p2{display:flex;justify-content:space-between;align-items:center;padding-top:.38in;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}.p2 .brand{color:var(--ink);font-size:14px}.p2 .brand img{width:20px;height:20px}
+.prob{display:grid;grid-template-columns:1fr 2.55in;gap:.36in;padding:22px 0 23px;border-bottom:1px solid var(--line);align-items:center}
+.prob h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.08}.prob h3 i{color:var(--org);margin-right:9px}
+.prob p{font-size:13px;line-height:1.48;color:var(--ink2);margin-top:8px}
+.fix{background:#fdeee5;border-radius:9px;padding:10px 13px;color:var(--ink)!important}.fix b{color:var(--deep);font-weight:600}
+.cap{font-size:11.5px;line-height:1.4;color:var(--mute);margin-top:9px}.cap b{color:var(--deep);font-weight:600}
+.slots{display:flex;gap:5px}.slots div{flex:1}.slots i{display:block;height:11px;border-radius:3px;margin-bottom:3px}.slots em{display:block;text-align:center;font-size:10.5px;color:var(--mute);margin-top:4px}
+.shot{position:relative;border-radius:10px;overflow:hidden;background:#111;height:1.48in}.shot img{position:absolute;width:3.72in;left:0;top:0}
+.ring{position:absolute;border:2px solid var(--org);border-radius:7px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:5px}.dots i{aspect-ratio:1;border-radius:50%}
+.dl{font-size:12px;color:var(--ink2);margin-top:11px}.dl:first-child{margin-top:0}.dl b{color:var(--ink);font-weight:600}
+.end{position:absolute;left:.6in;right:.6in;bottom:.68in;border-radius:14px;color:#f6f1e8;background:var(--dark) url(../img/audit-oxley-grain.jpg) 60% 50%/cover;overflow:hidden}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,17,16,.95),rgba(18,17,16,.72))}
+.end>div{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:.35in;padding:18px 22px;align-items:center}
+.end h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1}.end p{font-size:13px;line-height:1.5;color:rgba(246,241,232,.86);margin-top:6px}.end .r{border-left:1px solid rgba(255,255,255,.2);padding-left:.3in}.end .r b{display:block;font-weight:600;font-size:15px;color:#ff8a5c}
+
+.tag{font-size:11.5px;color:var(--mute);margin:0 0 5px}.tag b{color:var(--ink);font-weight:600}
+.panel{display:block;width:100%;border-radius:9px;margin-bottom:10px}.panel.hot{outline:2px solid var(--org);outline-offset:-1px;margin-bottom:0}
+.prob{padding:18px 0 19px}.two{margin-top:.25in}.bars{height:138px}.strip{height:50px;margin-top:13px}.bars .c span{font-size:11px}.bars .new i{background:var(--org)}
+.d100{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}.d100 i{aspect-ratio:1;border-radius:50%}
+.lg{display:flex;justify-content:space-between;margin-top:9px;font-size:11.5px;color:var(--ink2)}.lg b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.cmp{font-size:12px;color:var(--ink2)}.cmp i{display:block;height:20px;border-radius:4px;margin:4px 0 11px}
+.end p.q{font-family:var(--serif);font-size:19px;line-height:1.22;color:#fff;margin-top:9px}
+.back{display:block;width:8.5in;margin:22px auto -10px;font-size:14px;color:#6f6b62;text-decoration:none}@media print{.back{display:none}}
+</style></head><body><a class="back" href="../#full">← All audits</a>
+<section class="page"><div class="cover"><div class="pad"><div class="top"><div class="brand"><img src="../img/logo.png" alt="">afterdrop</div><div class="meta">Free audit · Dec 23, 2026</div></div>
+<div class="for"><img src="../img/audit-valantis-logo.svg" alt="">For the Valantis team</div>
+<h1>Restaking pays 5.40%.<br><em>95% of stHYPE isn't in it.</em></h1>
+<p class="lede">We went through the stHYPE app, the docs and the onchain data to see what's holding restaking back. Here's what stood out, three places we'd start, and the one question only the team can answer.</p></div></div>
+<div class="stats"><div><b>2.245M</b><span>HYPE staked through stHYPE</span></div><div><b>111k</b><span>of it is in restaking</span></div><div><b>1.87%</b><span>what regular stHYPE earns</span></div><div><b>~2,000</b><span>wallets restaking today</span></div></div>
+<div class="pad" style="margin-top:.28in"><h2>Where stHYPE sits today</h2><p class="sub">Nearly six times more stHYPE is used to borrow against than is restaked.</p>
+<div class="strip" role="img" aria-label="Restaking 5 percent, borrowing 28 percent, other apps 1 percent, wallets and the rest 66 percent"><i class="o" style="flex:5"></i><i class="m" style="flex:28"></i><i class="p" style="flex:67"></i></div>
+<div class="keys"><div><b>5%</b>Restaking</div><div style="left:10%"><b>28%</b>Collateral in lending apps</div><div style="left:36%"><b>67%</b>Wallets, small pools and places we can't see</div></div>
+<div class="two"><div><h2>More deposits alone won't do it</h2><p class="sub">Yearly rate by pool size, in HYPE. Pale bars use today's 10 HYPE a day. Orange adds the HIP-4 deal at your estimated 40 a day.</p><div class="bars"><div class="c "><span>9.2%</span><i style="height:100.0%"></i><em>50k</em></div><div class="c pk"><span>5.2%</span><i style="height:56.3%"></i><em>111k</em></div><div class="c "><span>3.7%</span><i style="height:40.3%"></i><em>200k</em></div><div class="c "><span>3.1%</span><i style="height:33.7%"></i><em>300k</em></div><div class="c "><span>2.6%</span><i style="height:28.4%"></i><em>500k</em></div><div class="c new"><span>5.5%</span><i style="height:60.2%"></i><em>500k + deal</em></div></div><p class="cap" style="margin-top:27px">Our math, holding 1.87% steady. Your app shows a 7-day rate.</p></div>
+<div><h2>What's already working</h2><ul class="good"><li><b>Getting out is easy.</b> 157k HYPE can be unstaked right now, with no fee.</li><li><b>You're holding up better.</b> Since Sep 23, stHYPE is down 8% in HYPE terms. kHYPE is down 31%.</li><li><b>The yield has a real payer.</b> Ethena pays for it, on a deal through Dec 2028.</li></ul></div></div></div>
+<p class="src">Public data only, read Dec 23, 2026: app.valantis.xyz, docs.valantis.xyz, DefiLlama and HyperEVM transfers. Lending share counts stHYPE supplied to HyperLend, Morpho and HypurrFi. Rates and balances move daily.</p></section>
+<section class="page"><div class="pad"><div class="p2"><div class="brand"><img src="../img/logo.png" alt="">afterdrop</div><div>stHYPE restaking · three problems, three first fixes</div></div>
+<div class="prob"><div><h3><i>1</i>The staking page never shows 5.40%</h3><p>Your staking overview shows 1.87% in the headline, the chart and the deposit box. It mentions restaking, but never the rate. And the launch post still says "up to 10%", so people who do find it see two different numbers.</p>
+<p class="fix"><b>Fix first:</b> show both choices in the deposit box: 1.87% and leave anytime, or 5.40% with a 14-day exit. Use the live rate everywhere.</p></div>
+<div><p class="tag"><b>Staking page</b></p><img class="panel" src="../img/audit-sthype-stake.png" alt="Staking deposit box showing 1.87% APY"><p class="tag"><b>Restaking page</b></p><img class="panel hot" src="../img/audit-sthype-restake.png" alt="Restaking deposit box showing 5.40% APY"></div></div>
+<div class="prob"><div><h3><i>2</i>Ten wallets hold 68% of the pool</h3><p>On Dec 20, two wallets took out 18,463 stHYPE within five minutes of each other. That was 14% of the pool. Behind the big wallets there's a gap: about 2,000 wallets are in, but only 62 hold 100 stHYPE or more.</p>
+<p class="fix"><b>Fix first:</b> when a big wallet starts its 14-day exit, reach out that day, since it can still cancel. Then go after holders with 100 to 1,000 stHYPE.</p></div>
+<div><div class="d100" role="img" aria-label="Largest wallet 27 percent, next nine 41 percent, everyone else 32 percent"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div><div class="lg"><div><b>27%</b>Top wallet</div><div><b>41%</b>Next 9</div><div><b>32%</b>Everyone else</div></div></div></div>
+<div class="prob" style="border:0"><div><h3><i>3</i>The next deal will raise a hard question</h3><p>Your docs say every stHYPE holder shares a slashing loss, but only restakers get the extra yield. So when a HIP-4 deal goes live, the other 95% may ask why they carry the risk for free.</p>
+<p class="fix"><b>Fix first:</b> answer it before the 21-day notice goes out. One plain page: what can go wrong, who covers it, and what regular holders get.</p></div>
+<div class="cmp">Stake in the proposed deal: <b>~$34M</b><i class="p" style="width:100%"></i>Slashing protection offered: <b>$1M</b><i class="o" style="width:2.95%;min-width:6px;margin-bottom:4px"></i><p class="cap">500,000 HYPE at about $68. The terms aren't final.</p></div></div></div>
+<div class="end"><div><div><h3>The part we can't see</h3><p>We only have public data, not the team's backend. How far the restaking pool can really grow is something only they know, so it's the first thing we'd ask.</p><p class="q">Could it realistically reach 500,000 HYPE? If not, where does it cap out, and why?</p></div><div class="r"><b>Want one for your project?</b><p>It's free, 2 pages, and yours to keep. DM <a href="https://x.com/afterdrophq" style="color:#fff">@afterdrophq</a> on X.</p></div></div></div>
+<p class="src">Wallet shares come from stHYPE moving in and out of the restaking contract since launch. A wallet may hold for several people. afterdrop.xyz</p></section></body></html>
