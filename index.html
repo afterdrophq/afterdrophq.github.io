@@ -319,7 +319,10 @@
 </style>
 <style>
   /* 12-23 dark top: hero + projects share one scene (Blender loop, 5 s, no seam), which runs straight into the video band */
-  :root{--night:#060505;--paper:#f6f3ee;--fog:#a8a29a}
+  /* backup headline font, sized to match, so nothing jumps or gets cut off while Instrument Serif loads */
+  @font-face{font-family:"Serif Backup";font-style:normal;src:local("Georgia"),local("Noto Serif"),local("Times New Roman");size-adjust:76%;ascent-override:130%;descent-override:41%;line-gap-override:0%}
+  @font-face{font-family:"Serif Backup";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic"),local("Noto Serif Italic"),local("Times New Roman Italic");size-adjust:76%;ascent-override:130%;descent-override:41%;line-gap-override:0%}
+  :root{--night:#060505;--paper:#f6f3ee;--fog:#a8a29a;--serif:"Instrument Serif","Serif Backup",Georgia,serif}
   nav{transition:background .4s,border-color .4s,color .4s}
   nav .links,nav .btn,nav .brand path{transition:color .3s,background .3s,stroke .4s}
   nav.dark{background:var(--night);border-color:rgba(255,255,255,.08);color:var(--paper)}
@@ -337,7 +340,7 @@
   .night .hero .wrap{display:block;width:100%}
   .night .hero h1{font-size:clamp(64px,8.6vw,128px);line-height:.9;margin-bottom:28px;color:#fff}
   .night .hero h1 em{color:var(--org)}
-  .ln{display:block;overflow:hidden;padding:.06em .14em .2em 0;margin:0 -.14em -.2em 0;white-space:nowrap}.ln>span{display:block}
+  .ln{display:block;-webkit-clip-path:inset(0 -100vw 0 -1em);clip-path:inset(0 -100vw 0 -1em);padding:.06em .14em .2em 0;margin:0 -.14em -.2em 0;white-space:nowrap}.ln>span{display:block}
   .night .hero p.lede{color:#d6d1c8;max-width:500px}
   .night .btn-dark{background:var(--paper);color:var(--ink);box-shadow:none}.night .btn-dark:hover{background:#fff}
   .night .btn-ghost{background:rgba(6,5,5,.35);border-color:rgba(255,255,255,.24);color:var(--paper)}.night .btn-ghost:hover{border-color:#fff}
