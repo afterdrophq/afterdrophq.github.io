@@ -86,13 +86,25 @@
     transform:rotateY(-16deg) rotateX(7deg) rotateZ(2deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .stack .s1{top:250px;left:130px}.stack .s2{top:125px;left:65px}.stack .s3{top:0;left:0}
   .stack:hover .s3{transform:rotateY(-10deg) rotateX(5deg) rotateZ(1deg) translateY(-8px)}
-  @media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.stack{height:auto;perspective:none;display:grid;gap:14px}.stack .sc{position:static;width:100%;transform:none}.stack .s1,.stack .s2{display:none}}
+  /* phones and small tablets: no cards (unreadable that small), bigger headline */
+  @media (max-width:980px){
+    .hero{padding:clamp(44px,11vw,84px) 0 clamp(40px,10vw,72px)}
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{display:none}
+    .hero h1{font-size:clamp(54px,18.2vw,116px);line-height:.92;margin-bottom:22px}
+    .hero p.lede{max-width:560px}
+  }
+  @media (max-width:560px){
+    .hero .ctas{margin-top:28px;gap:10px;flex-wrap:nowrap}.hero .ctas .btn{flex:1 1 auto;justify-content:center;padding:14px 12px}
+    .hero .note{margin-top:20px;line-height:1.75}.hero .note a{white-space:nowrap}
+  }
+  @media (max-width:360px){.hero .ctas{gap:8px}.hero .ctas .btn{font-size:14px;gap:6px;padding:14px 8px}}
 
   /* projects strip */
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.4)}
   .strip .wrap{display:flex;align-items:center;gap:28px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
   .strip .label{flex:none}
   .names{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--mute2)}
+  @media (max-width:700px){.strip .wrap{gap:12px;padding-top:20px;padding-bottom:20px}.names{gap:6px 20px;font-size:15.5px}.strip .label{font-size:11.5px}}
 
   /* 12-22 video band: muted and looping while on screen, sound on click. 16:9 on wide screens, 4:5 on phones. */
   .film{background:#0c0b0a;color:#f5f2ec;padding:clamp(28px,4vw,52px) 0 clamp(26px,3vw,40px)}
@@ -310,9 +322,9 @@
         <p class="note"><span class="spots"><i></i>3 spots for January</span> across all plans, from $4k. <a href="#pricing">See pricing</a> or <a href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM us on X</a></p>
       </div>
       <div class="stack" aria-hidden="true">
-        <div class="sc s1"><img src="img/infinifi.jpg" alt=""></div>
-        <div class="sc s2"><img src="img/liquidv.jpg" alt=""></div>
-        <div class="sc s3"><img src="img/hl-teardown.jpg" alt=""></div>
+        <div class="sc s1"><img loading="lazy" src="img/infinifi.jpg" alt=""></div>
+        <div class="sc s2"><img loading="lazy" src="img/liquidv.jpg" alt=""></div>
+        <div class="sc s3"><img loading="lazy" src="img/hl-teardown.jpg" alt=""></div>
       </div>
     </div>
   </section>
@@ -707,7 +719,7 @@ document.addEventListener('click', function(e){
   }
 
   // reveal on scroll, once
-  var groups = ['.strip .names span', '.head', '.svc .row', '.team .story > p', '.person', '.facts > div', '.step', '.tabs', '.sub', '.grid .card', '.final .in > *'];
+  var groups = ['.head', '.svc .row', '.team .story > p', '.person', '.facts > div', '.step', '.tabs', '.sub', '.grid .card', '.final .in > *'];
   // hide only what's still below the fold, so nothing flashes or stays hidden
   groups.forEach(function(sel){
     document.querySelectorAll(sel).forEach(function(el){ if (el.getBoundingClientRect().top > window.innerHeight * 0.88) { el.dataset.rv = '1'; gsap.set(el, { opacity: 0, y: 28 }); } });
