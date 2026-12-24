@@ -308,6 +308,7 @@
 
   footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mute);font-size:13.5px}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .film .bar{justify-content:center}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 <style>
@@ -323,6 +324,9 @@
   :root{--night:#060505;--paper:#f6f3ee;--fog:#a8a29a;--serif:"Instrument Serif","Serif Backup",Georgia,serif}
   nav{transition:background .4s,border-color .4s,color .4s}
   nav .links,nav .btn,nav .brand path{transition:color .3s,background .3s,stroke .4s}
+  /* the menu button waits until the main one has scrolled away, so two never sit side by side */
+  nav .btn{transition:color .3s,background .3s,opacity .35s,transform .35s,visibility 0s}
+  nav.quiet .btn{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
   nav.dark{background:var(--night);border-color:rgba(255,255,255,.08);color:var(--paper)}
   nav.dark .links{color:#c9c4bb}nav.dark .links a:hover{color:#fff}
   nav.dark .brand path{stroke:var(--paper)}
@@ -372,7 +376,7 @@
 </head>
 <body>
 
-<nav class="dark">
+<nav class="dark quiet">
   <div class="wrap">
     <a class="brand" href="#top"><svg width="30" height="22" viewBox="0 0 38 28" aria-hidden="true"><path d="M3 25 L14 4 L21 17 L30 17" fill="none" stroke="#16140f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="17" r="3.4" fill="#ff5a1f"/></svg>afterdrop</a>
     <div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#how">Process</a><a href="#pricing">Pricing</a><a href="#work">Work</a></div>
@@ -433,7 +437,6 @@
         <a class="dm" hidden href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM @afterdrophq for a free audit</a>
       </div>
       <div class="bar">
-        <a class="btn btn-dark" href="https://t.me/Oxzif" target="_blank" rel="noopener">Get a free audit <span class="arr">→</span></a>
         <div class="ctl" hidden>
           <button class="btn pp" type="button" aria-label="Pause video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg></button>
           <button class="btn snd" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg><span>Play with sound</span></button>
@@ -740,7 +743,8 @@ document.addEventListener('click', function(e){
   function fit(){ n.style.setProperty('--sb', strip.offsetHeight + 'px'); } fit(); addEventListener('resize', fit); addEventListener('load', fit);
   // the menu bar is dark until the video has scrolled past it
   if (window.IntersectionObserver) new IntersectionObserver(function(e){ nav.classList.toggle('dark', e[e.length - 1].isIntersecting); }, { rootMargin: '-67px 0px 1000000px 0px' }).observe(film.querySelector('.in'));
-  if (!window.IntersectionObserver) return;
+  if (!window.IntersectionObserver) { nav.classList.remove('quiet'); return; }
+  new IntersectionObserver(function(e){ nav.classList.toggle('quiet', e[e.length - 1].isIntersecting); }, { rootMargin: '-67px 0px 1000000px 0px' }).observe(n.querySelector('.hero .btn-dark'));
   var off = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), seen = true; // asked for less motion or data: still picture plus a play button
   function src(){ var s = v.dataset[tall.matches ? 'tall' : 'wide']; if (v.getAttribute('src') !== s) { v.classList.remove('on'); v.preload = 'auto'; v.src = s; } }
   v.muted = v.defaultMuted = true;
