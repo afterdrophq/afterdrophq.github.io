@@ -144,10 +144,8 @@
   .film :focus-visible{outline:2px solid var(--org);outline-offset:3px}
   @media (max-width:700px){
     .film{--d:10px}.film .wrap{padding:0}.film .bar{padding:0 28px}
-    .film .screen{--e:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+    .film .screen{--e:linear-gradient(transparent,rgba(0,0,0,.35) 3%,#000 11%,#000 86%,transparent)}
     .film .in{width:100%;min-width:0}
-    .film .screen{aspect-ratio:4/5}
-    .film .dm{left:6%;width:88%;top:86%;height:11%}
     .film .bar{margin-top:16px;gap:8px}
     .film .ctl{gap:8px}
     .film .btn{padding:12px 15px;font-size:14px;gap:8px}
@@ -370,7 +368,6 @@
     .night .feat li,.night .feat li+li{background:rgba(20,18,16,.94);border-color:rgba(255,255,255,.10)}
     .still{right:16px;top:auto;bottom:calc(var(--sb,218px) + 14px)}
   }
-  @media (prefers-reduced-motion:reduce){.scene video{display:none}}
 </style>
 </head>
 <body>
@@ -429,12 +426,10 @@
     <div class="wrap"><div class="in">
       <div class="screen">
         <picture>
-          <source media="(prefers-reduced-motion:reduce) and (max-width:700px)" srcset="video/still-tall.jpg">
           <source media="(prefers-reduced-motion:reduce)" srcset="video/still-wide.jpg">
-          <source media="(max-width:700px)" srcset="video/start-tall.jpg">
           <img src="video/start-wide.jpg" loading="lazy" decoding="async" alt="Launch day: a crowd of dots shows up, then most of them leave. One orange dot stays.">
         </picture>
-        <video muted playsinline loop preload="none" aria-label="Afterdrop in 23 seconds" data-wide="video/afterdrop-wide.mp4" data-tall="video/afterdrop-tall.mp4"></video>
+        <video muted playsinline loop preload="none" aria-label="Afterdrop in 23 seconds" data-wide="video/afterdrop-wide.mp4" data-tall="video/afterdrop-wide.mp4"></video>
         <a class="dm" hidden href="https://x.com/messages/compose?recipient_id=2125457539147927552" target="_blank" rel="noopener">DM @afterdrophq for a free audit</a>
       </div>
       <div class="bar">
@@ -745,15 +740,26 @@ document.addEventListener('click', function(e){
   function fit(){ n.style.setProperty('--sb', strip.offsetHeight + 'px'); } fit(); addEventListener('resize', fit); addEventListener('load', fit);
   // the menu bar is dark until the video has scrolled past it
   if (window.IntersectionObserver) new IntersectionObserver(function(e){ nav.classList.toggle('dark', e[e.length - 1].isIntersecting); }, { rootMargin: '-67px 0px 1000000px 0px' }).observe(film.querySelector('.in'));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || !window.IntersectionObserver) return;
-  var off = false, seen = true;
+  if (!window.IntersectionObserver) return;
+  var off = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), seen = true; // asked for less motion or data: still picture plus a play button
   function src(){ var s = v.dataset[tall.matches ? 'tall' : 'wide']; if (v.getAttribute('src') !== s) { v.classList.remove('on'); v.preload = 'auto'; v.src = s; } }
-  function play(){ if (off || !seen) return; src(); var r = v.play(); if (r) r.catch(function(){}); }
+  v.muted = v.defaultMuted = true;
+  // some phones refuse to auto-play video (iPhone Low Power Mode): show a moving picture instead, and let the first tap start the real video
+  var img = n.querySelector('.scene img'), blocked = false;
+  function tap(){ if (blocked) play(); }
+  function block(e){
+    if (!e || e.name !== 'NotAllowedError' || blocked) return; blocked = true;
+    if (tall.matches) { var m = new Image(); m.onload = function(){ if (blocked) { n.querySelectorAll('.scene source').forEach(function(x){ x.remove(); }); img.src = m.src; } }; m.src = 'video/hero-tall-lite.webp'; }
+    else { off = true; paint(); b.hidden = false; }
+    ['touchend', 'click'].forEach(function(k){ document.addEventListener(k, tap, { passive: true }); });
+  }
+  function play(){ if (off || !seen) return; src(); var r = v.play(); if (r) r.catch(block); }
   function paint(){ b.querySelector('path').setAttribute('d', off ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z'); b.setAttribute('aria-label', off ? 'Play the background motion' : 'Pause the background motion'); }
-  v.addEventListener('playing', function(){ v.classList.add('on'); b.hidden = false; });
+  v.addEventListener('playing', function(){ v.classList.add('on'); b.hidden = false; if (blocked) { blocked = false; ['touchend', 'click'].forEach(function(k){ document.removeEventListener(k, tap); }); } });
   b.addEventListener('click', function(){ off = !off; if (off) v.pause(); else play(); paint(); });
   new IntersectionObserver(function(e){ seen = e[e.length - 1].isIntersecting; if (seen) play(); else v.pause(); }, { threshold: .02 }).observe(n.querySelector('.hero'));
   if (tall.addEventListener) tall.addEventListener('change', play);
+  if (off) { paint(); b.hidden = false; }
 })();
 </script>
 <script>
@@ -817,12 +823,14 @@ document.addEventListener('click', function(e){
     c = e.map(function(k){ return k.sort(function(m, o){ return m - o; })[k.length >> 1]; }); var rgb = c.join(',');
     var X = x + w, Y = y + h;
     g.fillStyle = 'rgb(' + rgb + ')'; g.fillRect(0, 0, W, H);
+    if (film.clientWidth > 700) { // phones: only the video's background color; stretched edges left smudges there
     g.drawImage(s, x, y, w, h);
     if (x > 0) { g.drawImage(s, 0, 0, 1, b, 0, y, x + 1, h); g.drawImage(s, a - 1, 0, 1, b, X - 1, y, W - X + 1, h); }
     g.drawImage(s, 0, 0, a, 1, x, 0, w, y + 1); g.drawImage(s, 0, b - 1, a, 1, x, Y - 1, w, H - Y + 1);
     function off(x0, y0, x1, y1, l, t, r, e){ var k = g.createLinearGradient(x0, y0, x1, y1); k.addColorStop(0, 'rgba(' + rgb + ',0)'); k.addColorStop(1, 'rgb(' + rgb + ')'); g.fillStyle = k; g.fillRect(l, t, r, e); }
     var far = w * .16; if (x > 0) { off(x, 0, x - far, 0, 0, 0, x, H); off(X, 0, X + far, 0, X, 0, W - X, H); }
     off(0, y + 1, 0, y - 2, 0, 0, W, y + 1); off(0, Y - 1, 0, Y + .6, 0, Y - 1, W, H - Y + 1);
+    }
     back.style.backgroundColor = 'rgb(' + rgb + ')';
     film.classList.toggle('lite', (c[0] * 3 + c[1] * 6 + c[2]) / 10 > 140);
   }
